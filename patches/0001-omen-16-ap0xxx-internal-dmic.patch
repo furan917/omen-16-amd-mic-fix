@@ -1,0 +1,55 @@
+Subject: [PATCH] ASoC: amd: yc: enable internal DMIC on HP OMEN 16-ap0xxx (board 8E35)
+
+The HP OMEN Gaming Laptop 16-ap0xxx ships an AMD ACP6x audio coprocessor
+(PCI 1022:15e2, revision 0x62 / RPL). The yc driver rejected revision 0x62,
+so snd_pci_acp6x never bound and the internal digital microphone was absent.
+
+Accept revision 0x62, handle the reversed RPL pin-config (ACP_CONFIG_10..14),
+and add a DMI quirk for board name 8E35 so the DMIC machine driver probes.
+
+Signed-off-by: Francis <francis917@gmail.com>
+---
+--- a/sound/soc/amd/yc/pci-acp6x.c	2026-06-14 20:37:18.624009044 +0100
++++ b/sound/soc/amd/yc/pci-acp6x.c	2026-06-14 20:37:18.626564053 +0100
+@@ -163,6 +163,7 @@
+ 	switch (pci->revision) {
+ 	case 0x60:
+ 	case 0x6f:
++	case 0x62: /* RPL */
+ 		break;
+ 	default:
+ 		dev_dbg(&pci->dev, "acp6x pci device not found\n");
+@@ -208,6 +209,17 @@
+ 	case ACP_CONFIG_15:
+ 		dev_info(&pci->dev, "Audio Mode %d\n", val);
+ 		break;
++	/* PIN 10 to 14 is reversed for RPL */
++	case ACP_CONFIG_10:
++	case ACP_CONFIG_11:
++	case ACP_CONFIG_12:
++	case ACP_CONFIG_13:
++	case ACP_CONFIG_14:
++		if (pci->revision == 0x62) {
++			dev_info(&pci->dev, "RPL Audio Mode %d\n", val);
++			break;
++		}
++		fallthrough;
+ 	default:
+ 		adata->res = devm_kzalloc(&pci->dev,
+ 					  sizeof(struct resource),
+--- a/sound/soc/amd/yc/acp6x-mach.c	2026-06-14 20:37:18.625270794 +0100
++++ b/sound/soc/amd/yc/acp6x-mach.c	2026-06-14 20:37:18.627967749 +0100
+@@ -567,6 +567,13 @@
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8E35"),
++		}
++	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+ 			DMI_MATCH(DMI_BOARD_NAME, "8A43"),
+ 		}
+ 	},

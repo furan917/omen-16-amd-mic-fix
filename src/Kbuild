@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0+
+# Builds the two patched ACP6x modules out-of-tree. Stock snd-acp6x-pdm-dma is
+# left as-is; depmod prefers these copies from updates/.
+
+obj-m += snd-pci-acp6x.o
+obj-m += snd-soc-acp6x-mach.o
+
+snd-pci-acp6x-y      := pci-acp6x.o
+snd-soc-acp6x-mach-y := acp6x-mach.o

@@ -1,0 +1,8 @@
+GPL-2.0+
+
+The source files under src/ are derived from the Linux kernel
+(sound/soc/amd/yc) and remain licensed under GPL-2.0+ as in their original
+SPDX headers. See https://www.gnu.org/licenses/old-licenses/gpl-2.0.html for the
+full text.
+
+The packaging scripts in this repository are released under the same license.
