@@ -43,14 +43,15 @@ sudo ./uninstall.sh
 
 ## Other boards
 
-Different OMEN/HP models report a different `baseboard-product-name`. If yours is
-not `8E35`, add your board string to the DMI table in `src/acp6x-mach.c` and to
-the patch, then reinstall. Contributions of working board names welcome.
+Other OMEN/HP models report a different `baseboard-product-name`. If yours isn't
+`8E35`, add your board string to the DMI table in `src/acp6x-mach.c`, then
+reinstall. If it works, send the board string and I'll add it.
 
 ## Upstreaming
 
-The `8E35` DMI quirk is the kind of change the kernel ALSA/AMD maintainers accept
-upstream. The patch in `patches/` is formatted for that. Not yet submitted.
+The `8E35` quirk is a one-line DMI addition of the kind the kernel ALSA/AMD
+maintainers routinely take. The patch in `patches/` is ready to send. Not
+submitted yet.
 
 ## License
 
